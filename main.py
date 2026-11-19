@@ -1,6 +1,7 @@
 import os
+from random import choice
 
-from shiftCypher import shift_cipher
+from shiftCypher import shift_cipher, shift_decipher
 
 
 def main():
@@ -66,11 +67,29 @@ def shift_cipher_handling(shift_encryptions: list[dict]):
 
         print("\n Results: ", encrypted_message)
         encryption_desc = input("\nWe will save the encrypted message. Please provide a short description of what it represents: ")
-        encryption_details = {encryption_desc: [encrypted_message, shifts_num]}
 
+        # Saving the encryption in a dictionary and then pushing the latter in a list
+        encryption_details = {'desc': encryption_desc, 'message': encrypted_message, 'shifts': shifts_num}
         shift_encryptions.append(encryption_details)
+
+        clear_console()
+        print("Encrypted message has been saved\n")
     else:
-        pass
+        if len(shift_encryptions) == 0:
+            print("It appears there are no saved encryptions. Returning to menu.\n")
+            return
+
+        encryption_index = get_encryption_num(shift_encryptions) - 1
+
+        # Get the key values for the chosen encryption
+        message = shift_encryptions[encryption_index]['message']
+        shifts_num = shift_encryptions[encryption_index]['shifts']
+
+        decrypted_message = shift_decipher(message, shifts_num)
+
+        print("\n Results: ", decrypted_message)
+
+
 
 
 def polyalphabetic_cipher_handling():
@@ -123,6 +142,17 @@ def cryptography_process() -> int:
 
     return int(choice)
 
+# Prints a "saved encryptions" menu and returns the user's choice number
+def get_encryption_num(encryptions: list[dir]) -> int:
+    clear_console()
+    print("SAVED ENCRYPTIONS:\n")
+
+    for i in range(len(encryptions)):
+            print(f"{i+1}. {encryptions[i]['desc']}")
+
+    user_choice = input(f"\nWhich of these would you like to decrypt? (1-{len(encryptions)}): ")
+
+    return int(user_choice)
 
 # Clears the console to keep the outputs clean
 def clear_console():
