@@ -1,6 +1,3 @@
-import os
-from random import choice
-
 from shiftCypher import shift_cipher, shift_decipher
 
 
@@ -13,10 +10,11 @@ def main():
     saved_playfair_encryptions = []
     saved_key_encryptions = []
 
+    menu_choice = 0
 
-    print("WELCOME TO CRYPTIFY™\n")
+    print("\nWELCOME TO CRYPTIFY™")
 
-    while True:
+    while int(menu_choice) != 7:
         print("\nPick a cryptography method:")
 
         print("1. Shift Cipher")
@@ -27,7 +25,7 @@ def main():
         print("6. Special Key")
         print("7. Quit\n")
 
-        menu_choice = input("Enter your choice (1-7): ")
+        menu_choice = int(input("Enter your choice (1-7): "))
 
 
         # MAIN MENU
@@ -44,23 +42,16 @@ def main():
                 playfair_cipher_handling()
             case 6:
                 special_key_handling()
-            case 7:
-                break
-
-    print("\nYou may close the program.")
 
 
 
 
 def shift_cipher_handling(shift_encryptions: list[dict]):
-
-    clear_console()
-
-    print("SHIFT CIPHER\n")
+    print("\n\n-----------SHIFT CIPHER---------------\n")
     process = cryptography_process()
 
     if process == 1:
-        message = input("Type a message to encrypt: ")
+        message = input("\nType a message to encrypt: ")
         shifts_num = int(input("How many shifts would you like to use?: "))
 
         encrypted_message = shift_cipher(message, shifts_num)
@@ -72,11 +63,10 @@ def shift_cipher_handling(shift_encryptions: list[dict]):
         encryption_details = {'desc': encryption_desc, 'message': encrypted_message, 'shifts': shifts_num}
         shift_encryptions.append(encryption_details)
 
-        clear_console()
-        print("Encrypted message has been saved\n")
+        print("\n\n--------Encrypted message has been saved---------\n")
     else:
         if len(shift_encryptions) == 0:
-            print("It appears there are no saved encryptions. Returning to menu.\n")
+            print("\n--------It appears there are no saved encryptions. Returning to menu---------\n")
             return
 
         encryption_index = get_encryption_num(shift_encryptions) - 1
@@ -90,8 +80,6 @@ def shift_cipher_handling(shift_encryptions: list[dict]):
         print("\n Results: ", decrypted_message)
 
 
-
-
 def polyalphabetic_cipher_handling():
     process = cryptography_process()
 
@@ -99,6 +87,7 @@ def polyalphabetic_cipher_handling():
         pass
     else:
         pass
+
 
 def hashing_handling():
     process = cryptography_process()
@@ -108,6 +97,7 @@ def hashing_handling():
     else:
         pass
 
+
 def vigenere_cipher_handling():
     process = cryptography_process()
 
@@ -116,6 +106,7 @@ def vigenere_cipher_handling():
     else:
         pass
 
+
 def playfair_cipher_handling():
     process = cryptography_process()
 
@@ -123,6 +114,7 @@ def playfair_cipher_handling():
         pass
     else:
         pass
+
 
 def special_key_handling():
     process = cryptography_process()
@@ -135,8 +127,8 @@ def special_key_handling():
 
 # Gets the user's choice on whether they want to Encrypt or Decrypt a message
 def cryptography_process() -> int:
-    print("1. Encrypt")
-    print("2. Decrypt")
+    print("1. Encrypt a message")
+    print("2. Decrypt a message\n")
 
     choice = input("Enter your choice (1-2): ")
 
@@ -144,8 +136,7 @@ def cryptography_process() -> int:
 
 # Prints a "saved encryptions" menu and returns the user's choice number
 def get_encryption_num(encryptions: list[dir]) -> int:
-    clear_console()
-    print("SAVED ENCRYPTIONS:\n")
+    print("\n\n---------SAVED ENCRYPTIONS:-----------\n")
 
     for i in range(len(encryptions)):
             print(f"{i+1}. {encryptions[i]['desc']}")
@@ -154,6 +145,8 @@ def get_encryption_num(encryptions: list[dir]) -> int:
 
     return int(user_choice)
 
-# Clears the console to keep the outputs clean
-def clear_console():
-    os.system("cls" if os.name == "nt" else "clear")
+
+
+
+if __name__ == "__main__":
+    main()
