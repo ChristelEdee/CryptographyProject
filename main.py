@@ -1,39 +1,112 @@
+import os
+
+from shiftCypher import shift_cipher
+
 
 def main():
+
+    saved_shift_encryptions = []
+    saved_alphabetic_encryptions = []
+    saved_hashing_encryptions = []
+    saved_vigenere_encryptions = []
+    saved_playfair_encryptions = []
+    saved_key_encryptions = []
+
+
     print("WELCOME TO CRYPTIFY™\n")
 
-    print("Pick a cryptography method:")
+    while True:
+        print("\nPick a cryptography method:")
 
-    print("1. Shift Cipher")
-    print("2. Polyalphabetic Cipher")
-    print("3. Hashing")
-    print("4. Vigenère Cipher")
-    print("5. Playfair Cipher")
-    print("6. Special Key\n")
+        print("1. Shift Cipher")
+        print("2. Polyalphabetic Cipher")
+        print("3. Hashing")
+        print("4. Vigenère Cipher")
+        print("5. Playfair Cipher")
+        print("6. Special Key")
+        print("7. Quit\n")
 
-    menu_choice = input("Enter your choice (1-5): ")
-
-
-    # MAIN MENU
-    match menu_choice:
-        case 1:
-            shift_cipher_handling()
-        case 2:
-            polyalphabetic_cipher_handling()
-        case 3:
-            hashing_handling()
-        case 4:
-            vigenere_cipher_handling()
-        case 5:
-            playfair_cipher_handling()
-        case 6:
-            special_key_handling()
+        menu_choice = input("Enter your choice (1-7): ")
 
 
+        # MAIN MENU
+        match menu_choice:
+            case 1:
+                shift_cipher_handling(saved_shift_encryptions)
+            case 2:
+                polyalphabetic_cipher_handling()
+            case 3:
+                hashing_handling()
+            case 4:
+                vigenere_cipher_handling()
+            case 5:
+                playfair_cipher_handling()
+            case 6:
+                special_key_handling()
+            case 7:
+                break
 
-def shift_cipher_handling():
+    print("\nYou may close the program.")
+
+
+
+
+def shift_cipher_handling(shift_encryptions: list[dict]):
+
+    clear_console()
+
+    print("SHIFT CIPHER\n")
     process = cryptography_process()
 
+    if process == 1:
+        message = input("Type a message to encrypt: ")
+        shifts_num = int(input("How many shifts would you like to use?: "))
+
+        encrypted_message = shift_cipher(message, shifts_num)
+
+        print("\n Results: ", encrypted_message)
+        encryption_desc = input("\nWe will save the encrypted message. Please provide a short description of what it represents: ")
+        encryption_details = {encryption_desc: [encrypted_message, shifts_num]}
+
+        shift_encryptions.append(encryption_details)
+    else:
+        pass
+
+
+def polyalphabetic_cipher_handling():
+    process = cryptography_process()
+
+    if process == 1:
+        pass
+    else:
+        pass
+
+def hashing_handling():
+    process = cryptography_process()
+
+    if process == 1:
+        pass
+    else:
+        pass
+
+def vigenere_cipher_handling():
+    process = cryptography_process()
+
+    if process == 1:
+        pass
+    else:
+        pass
+
+def playfair_cipher_handling():
+    process = cryptography_process()
+
+    if process == 1:
+        pass
+    else:
+        pass
+
+def special_key_handling():
+    process = cryptography_process()
 
     if process == 1:
         pass
@@ -41,22 +114,7 @@ def shift_cipher_handling():
         pass
 
 
-def polyalphabetic_cipher_handling():
-    pass
-
-def hashing_handling():
-    pass
-
-def vigenere_cipher_handling():
-    pass
-
-def playfair_cipher_handling():
-    pass
-
-def special_key_handling():
-    pass
-
-
+# Gets the user's choice on whether they want to Encrypt or Decrypt a message
 def cryptography_process() -> int:
     print("1. Encrypt")
     print("2. Decrypt")
@@ -64,3 +122,8 @@ def cryptography_process() -> int:
     choice = input("Enter your choice (1-2): ")
 
     return int(choice)
+
+
+# Clears the console to keep the outputs clean
+def clear_console():
+    os.system("cls" if os.name == "nt" else "clear")
