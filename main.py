@@ -1,3 +1,4 @@
+from hashing import hash_message
 from shiftCypher import shift_cipher, shift_decipher
 
 
@@ -35,7 +36,7 @@ def main():
             case 2:
                 polyalphabetic_cipher_handling()
             case 3:
-                hashing_handling()
+                hashing_handling(saved_hashing_encryptions)
             case 4:
                 vigenere_cipher_handling()
             case 5:
@@ -92,14 +93,42 @@ def polyalphabetic_cipher_handling():
         pass
 
 
-def hashing_handling():
-    process = cryptography_process()
+def hashing_handling(hash_encryptions: list[dir]):
 
-    if process == 1:
-        pass
+    print("\n\n-----------HASHING---------------\n")
+
+    print("1. Hash a message")
+    print("2. See all hashed message\n")
+
+    choice = input("Enter your choice (1-2): ")
+
+    if int(choice) == 1:
+        message = input("\nType a message to hash: ")
+
+        encrypted_message = hash_message(message)
+
+        print("\n Results: ", encrypted_message)
+        encryption_desc = input(
+            "\nWe will save the hashed message. Please provide a short description of what it represents: ")
+
+        # Saving the encryption in a dictionary and then pushing the latter in a list
+        encryption_details = {'desc': encryption_desc, 'message': encrypted_message}
+        hash_encryptions.append(encryption_details)
+
+        print("\n\n--------Encrypted message has been saved---------\n")
     else:
-        pass
+        if len(hash_encryptions) == 0:
+            print("\n--------It appears there are no saved encryptions. Returning to menu---------\n")
+            return
 
+        encryption_index = get_encryption_num(hash_encryptions) - 1
+
+        # Get the key values for the chosen encryption
+        message = hash_encryptions[encryption_index]['message']
+
+        print("\nHashed message: ", message)
+
+        print("\n----------------------------------------------------")
 
 def vigenere_cipher_handling():
     process = cryptography_process()
