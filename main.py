@@ -77,7 +77,10 @@ def shift_cipher_handling(shift_encryptions: list[dict]):
 
         decrypted_message = shift_decipher(message, shifts_num)
 
-        print("\n Results: ", decrypted_message)
+        print("\nEncrypted: ", message)
+        print("Decrypted: ", decrypted_message)
+
+        print("\n----------------------------------------------------")
 
 
 def polyalphabetic_cipher_handling():
