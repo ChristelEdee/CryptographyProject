@@ -10,4 +10,4 @@
 
 5 - Playfair cipher → Chloe 
 
-6 - Decryption with Key -> Coded by Chloe (chosen together)
+6 - Decryption with Key → Coded by Chloe (chosen together)
