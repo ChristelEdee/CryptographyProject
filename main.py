@@ -1,5 +1,8 @@
+from operator import truediv
+
 from hashing import hash_message
 from shiftCypher import shift_cipher, shift_decipher
+from vigenere import vigenere
 
 
 def main():
@@ -38,7 +41,7 @@ def main():
             case 3:
                 hashing_handling(saved_hashing_encryptions)
             case 4:
-                vigenere_cipher_handling()
+                vigenere_cipher_handling(saved_vigenere_encryptions)
             case 5:
                 playfair_cipher_handling()
             case 6:
@@ -130,13 +133,48 @@ def hashing_handling(hash_encryptions: list[dir]):
 
         print("\n----------------------------------------------------")
 
-def vigenere_cipher_handling():
+def vigenere_cipher_handling(v_encryptions: list[dir]):
+
+    print("\n\n-----------VIGENERE CIPHER---------------\n")
     process = cryptography_process()
 
     if process == 1:
-        pass
+        message = input("\nType a message to encrypt: ")
+        key = input("Enter a key (the longer the better): ")
+
+        #Encrypting
+        encrypted_message = vigenere(message, key)
+
+        print("\n Results: ", encrypted_message)
+        encryption_desc = input(
+            "\nWe will save the encrypted message. Please provide a short description of what it represents: ")
+
+        # Saving the encryption in a dictionary and then pushing the latter in a list
+        encryption_details = {'desc': encryption_desc, 'message': encrypted_message, 'key': key}
+        v_encryptions.append(encryption_details)
+
+        print("\n\n--------Encrypted message has been saved---------\n")
+
     else:
-        pass
+        if len(v_encryptions) == 0:
+            print("\n--------It appears there are no saved encryptions. Returning to menu---------\n")
+            return
+
+        encryption_index = get_encryption_num(v_encryptions) - 1
+
+        #Getting the message and the kye from the dictionary
+        message = v_encryptions[encryption_index]['message']
+        encryption_key = v_encryptions[encryption_index]['key']
+
+        #Decrypting
+        decrypted_message = vigenere(message, encryption_key, True)
+
+        print("\nEncrypted: ", message)
+        print("Decrypted: ", decrypted_message)
+
+        print("\n----------------------------------------------------")
+
+
 
 
 def playfair_cipher_handling():
