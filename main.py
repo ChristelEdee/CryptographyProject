@@ -1,5 +1,3 @@
-from operator import truediv
-
 from hashing import hash_message
 from shiftCypher import shift_cipher, shift_decipher
 from vigenere import vigenere
