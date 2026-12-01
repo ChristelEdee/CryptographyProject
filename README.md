@@ -11,3 +11,8 @@
 5 - Playfair cipher → Chloe 
 
 6 - Decryption with Key → Coded by Chloe (chosen together)
+
+
+Packages to download: 
+
+- ``` py -m pip install pycipher ```
