@@ -57,7 +57,7 @@ def main():
 
     menu_choice = 0
 
-    print("\nWELCOME TO CRYPTIFY™")
+    print("\nWELCOME TO CRYPTOGRAPHY PROJECT!\n")
 
     while menu_choice != 7:
         print("\nPick a cryptography method:")
