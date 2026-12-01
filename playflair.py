@@ -1,4 +1,4 @@
-import Playfair 
+from pycipher import Playfair
 
 def playfair_cypher(message):
 
