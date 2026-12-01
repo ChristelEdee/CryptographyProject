@@ -132,11 +132,12 @@ def playfair_cipher_handling(saved_playfair_encryptions: list[dict]):
         message = get_letters("\nType a message to encrypt: ")
         key = get_letters("Type a keyword to use as the key: ")
 
-        encrypted_message = playfair_cypher(message, key)
+        encrypted_message = playfair_cypher(message)
 
         print("\n Results: ", encrypted_message)
         encryption_desc = get_text("\nWe will save the encrypted message. Please provide a short description of what it represents: ")
 
+        print("\n Results: ", encrypted_message)
         encryption_details = {'desc': encryption_desc, 'message': encrypted_message, 'key': key}
         saved_playfair_encryptions.append(encryption_details)
 
@@ -176,6 +177,7 @@ def polyalphabetic_cipher_handling(saved_polyalphabetic_encryptions: list[dict])
         encryption_details = {'desc': encryption_desc, 'message': encrypted_message, 'key': key}
         saved_polyalphabetic_encryptions.append(encryption_details)
 
+
         print("\n\n--------Encrypted message has been saved---------\n")
     else:
         if len(saved_polyalphabetic_encryptions) == 0:
@@ -213,6 +215,7 @@ def hashing_handling(hash_encryptions: list[dict]):
 
         encryption_details = {'desc': encryption_desc, 'message': encrypted_message}
         hash_encryptions.append(encryption_details)
+        
 
         print("\n\n--------Encrypted message has been saved---------\n")
     else:
