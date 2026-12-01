@@ -4,7 +4,7 @@ ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 def make_cypher(key):
     # Build the scrambled alphabet: key letters first (no repeats), then the rest
     cipher = ""
-    for letter in key.upper() + ALPHABET:
+    for letter in key.upper() + ALPHABET[::-1]: # :: -1 makes it go backwards, so the rest of the alphabet is added in reverse order
         if letter in ALPHABET and letter not in cipher:
             cipher += letter
     return cipher
