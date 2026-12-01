@@ -152,7 +152,7 @@ def playfair_cipher_handling(saved_playfair_encryptions: list[dict]):
         message = saved_playfair_encryptions[encryption_index]['message']
         key = saved_playfair_encryptions[encryption_index]['key']
 
-        decrypted_message = playfair_decipher(message, key)
+        decrypted_message = playfair_decipher(message)
 
         print("\nEncrypted: ", message)
         print("Decrypted: ", decrypted_message)
