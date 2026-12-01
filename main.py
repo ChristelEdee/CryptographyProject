@@ -2,6 +2,7 @@ import string
 from pycipher import Playfair
 
 from hashing import hash_message
+from key_decryption import special_key_encipher, special_key_decipher
 from shiftCypher import shift_cipher, shift_decipher
 from vigenere import vigenere
 from playflair import playfair_cypher, playfair_decipher
@@ -52,6 +53,7 @@ def main():
     saved_vigenere_encryptions = []
     saved_playfair_encryptions = []
     saved_polyalphabetic_encryptions = []
+    saved_special_key_encryptions = []
 
     menu_choice = 0
 
@@ -82,7 +84,7 @@ def main():
             case 5:
                 playfair_cipher_handling(saved_playfair_encryptions)
             case 6:
-                special_key_handling()
+                special_key_handling(saved_special_key_encryptions)
 
     print("\nGoodbye!\n")
 
@@ -262,13 +264,38 @@ def vigenere_cipher_handling(v_encryptions: list[dict]):
         print("\n----------------------------------------------------")
 
 
-def special_key_handling():
+def special_key_handling(saved_special_key_encryptions: list[dict]):
     process = cryptography_process()
 
     if process == 1:
-        pass
+        message = get_text("\nType a message to encrypt: ")
+        key = get_letters("Enter a special key (the longer the better): ")
+
+        encrypted_message = special_key_encipher(message, key)
+
+        print("\n Results: ", encrypted_message)
+        encryption_desc = get_text("\nWe will save the encrypted message. Please provide a short description of what it represents: ")
+
+        encryption_details = {'desc': encryption_desc, 'message': encrypted_message, 'key': key}
+        saved_special_key_encryptions.append(encryption_details)
+
+        print("\n\n--------Encrypted message has been saved---------\n")
     else:
-        pass
+        if len(saved_special_key_encryptions) == 0:
+            print("\n--------It appears there are no saved encryptions. Returning to menu---------\n")
+            return
+
+        encryption_index = get_encryption_num(saved_special_key_encryptions) - 1
+
+        message = saved_special_key_encryptions[encryption_index]['message']
+        key = saved_special_key_encryptions[encryption_index]['key']
+
+        decrypted_message = special_key_decipher(message, key)
+
+        print("\nEncrypted: ", message)
+        print("Decrypted: ", decrypted_message)
+
+        print("\n----------------------------------------------------")
 
 
 # Gets the user's choice on whether they want to Encrypt or Decrypt a message
