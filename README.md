@@ -15,4 +15,4 @@
 
 Packages to download: 
 
-- ``` py -m pip install pycipher ```
+- ``` py -m pip install pycipher ```  - I asked AI for reassurance that it was safe, it said it was a well known library used in schools.
