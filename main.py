@@ -4,6 +4,8 @@ from pycipher import Playfair
 from hashing import hash_message
 from shiftCypher import shift_cipher, shift_decipher
 from vigenere import vigenere
+from playflair import playfair_cypher, playfair_decipher
+from polyalphabetic import polyalphabetic_encipher, polyalphabetic_decipher
 
 
 # Keeps asking until the user enters a whole number between min_val and max_val
@@ -41,22 +43,6 @@ def get_letters(prompt: str) -> str:
         print("\n!! This must contain at least one letter. !!\n")
 
 
-# ---------------- PLAYFAIR ----------------
-
-def make_key_square(keyword):
-    # pycipher needs a 25-letter square (no J), so build it from the keyword
-    letters = (keyword.upper() + string.ascii_uppercase).replace('J', 'I')
-    return ''.join(dict.fromkeys(c for c in letters if c.isalpha()))
-
-
-def playfair_encipher(message, key):
-    return Playfair(make_key_square(key)).encipher(message)
-
-
-def playfair_decipher(message, key):
-    return Playfair(make_key_square(key)).decipher(message)
-
-
 # ---------------- MAIN MENU ----------------
 
 def main():
@@ -65,6 +51,7 @@ def main():
     saved_hashing_encryptions = []
     saved_vigenere_encryptions = []
     saved_playfair_encryptions = []
+    saved_polyalphabetic_encryptions = []
 
     menu_choice = 0
 
@@ -87,7 +74,7 @@ def main():
             case 1:
                 shift_cipher_handling(saved_shift_encryptions)
             case 2:
-                polyalphabetic_cipher_handling()
+                polyalphabetic_cipher_handling(saved_polyalphabetic_encryptions)
             case 3:
                 hashing_handling(saved_hashing_encryptions)
             case 4:
@@ -143,7 +130,7 @@ def playfair_cipher_handling(saved_playfair_encryptions: list[dict]):
         message = get_letters("\nType a message to encrypt: ")
         key = get_letters("Type a keyword to use as the key: ")
 
-        encrypted_message = playfair_encipher(message, key)
+        encrypted_message = playfair_cypher(message, key)
 
         print("\n Results: ", encrypted_message)
         encryption_desc = get_text("\nWe will save the encrypted message. Please provide a short description of what it represents: ")
@@ -170,13 +157,40 @@ def playfair_cipher_handling(saved_playfair_encryptions: list[dict]):
         print("\n----------------------------------------------------")
 
 
-def polyalphabetic_cipher_handling():
+def polyalphabetic_cipher_handling(saved_polyalphabetic_encryptions: list[dict]):
     process = cryptography_process()
 
+    print("\n\n-----------POLYALPHABETIC CIPHER---------------\n")
+
     if process == 1:
-        pass
+        message = get_letters("\nType a message to encrypt: ")
+        key = get_letters("Type a keyword to use as the key: ")
+
+        encrypted_message = polyalphabetic_encipher(message, key)
+
+        print("\n Results: ", encrypted_message)
+        encryption_desc = get_text("\nWe will save the encrypted message. Please provide a short description of what it represents: ")
+
+        encryption_details = {'desc': encryption_desc, 'message': encrypted_message, 'key': key}
+        saved_polyalphabetic_encryptions.append(encryption_details)
+
+        print("\n\n--------Encrypted message has been saved---------\n")
     else:
-        pass
+        if len(saved_polyalphabetic_encryptions) == 0:
+            print("\n--------It appears there are no saved encryptions. Returning to menu---------\n")
+            return
+
+        encryption_index = get_encryption_num(saved_polyalphabetic_encryptions) - 1
+
+        message = saved_polyalphabetic_encryptions[encryption_index]['message']
+        key = saved_polyalphabetic_encryptions[encryption_index]['key']
+
+        decrypted_message = polyalphabetic_decipher(message, key)
+
+        print("\nEncrypted: ", message)
+        print("Decrypted: ", decrypted_message)
+
+        print("\n----------------------------------------------------")
 
 
 def hashing_handling(hash_encryptions: list[dict]):
