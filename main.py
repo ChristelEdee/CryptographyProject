@@ -132,7 +132,7 @@ def playfair_cipher_handling(saved_playfair_encryptions: list[dict]):
         message = get_letters("\nType a message to encrypt: ")
         key = get_letters("Type a keyword to use as the key: ")
 
-        encrypted_message = playfair_cypher(message)
+        encrypted_message = playfair_cypher(message, key)
 
         print("\n Results: ", encrypted_message)
         encryption_desc = get_text("\nWe will save the encrypted message. Please provide a short description of what it represents: ")
@@ -152,7 +152,7 @@ def playfair_cipher_handling(saved_playfair_encryptions: list[dict]):
         message = saved_playfair_encryptions[encryption_index]['message']
         key = saved_playfair_encryptions[encryption_index]['key']
 
-        decrypted_message = playfair_decipher(message)
+        decrypted_message = playfair_decipher(message, key)
 
         print("\nEncrypted: ", message)
         print("Decrypted: ", decrypted_message)
